@@ -1,17 +1,28 @@
 # EPC Parts Extraction Automation Tool
 
+![Before After Workflow](docs/before_after_workflow.png)
+
+## Business Impact
+
+✅ Reduced processing time from **21 minutes to 5 minutes** for 40 maintenance part numbers
+
+✅ Achieved **76% reduction** in manual processing effort
+
+✅ Improved throughput by **4.2×**
+
+✅ Saved **16 minutes per request**
+
+✅ Eliminated repetitive manual copy-and-paste operations
+
+✅ Distributed as a standalone Windows EXE for non-technical users
+
+---
+
 ## Overview
 
 This project automates part number extraction from a web-based Electronic Parts Catalog (EPC).
 
-Traditionally, users had to manually:
-
-* Search vehicle VINs
-* Search FIG numbers
-* Identify matching part numbers
-* Copy and paste results into Excel
-
-This repetitive workflow was automated using Python and distributed as a Windows executable for non-technical users.
+Traditionally, users had to manually search vehicle VINs, search FIG numbers, identify matching part numbers, and copy results into Excel. This repetitive workflow was automated using Python and distributed as a Windows executable for business users.
 
 ---
 
@@ -22,7 +33,7 @@ Maintenance parts lists are often created using combinations of:
 * VIN (Vehicle Identification Number)
 * FIG Number (Parts Diagram Number)
 
-For each VIN/FIG combination, users were required to:
+For each VIN / FIG combination, users were required to:
 
 1. Log into the EPC system
 2. Search VIN
@@ -32,6 +43,8 @@ For each VIN/FIG combination, users were required to:
 6. Paste into Excel
 
 The process had to be repeated for every part number.
+
+For a typical maintenance parts list containing 40 part numbers, the process required approximately **21 minutes** of repetitive manual work.
 
 ---
 
@@ -43,41 +56,48 @@ Developed a Python-based automation tool that:
 * Automatically logs into the EPC system
 * Performs VIN and FIG searches
 * Extracts matching part numbers
-* Writes results back to a CSV file
+* Updates the CSV file with extracted part numbers
+* Generates a completed output CSV
 * Runs as a standalone Windows EXE
+
+The tool enables business users to perform batch processing without requiring a Python environment.
 
 ---
 
 ## Workflow
 
-Input CSV
+### Input CSV
 
-```text
-VIN,FIG
-VIN001,041-002
-VIN001,041-040
-VIN002,041-002
-...
+```csv
+VIN,FIG,PART_NO,PART_NAME
+JP24FXH7L00066,1130-06,,Air Cleaner Element
+JP24FXH7L00066,1013-03,,Engine Oil
+JP24FXH7L00066,1050-02,,Engine Oil Filter
+JP24FXH7L00066,1041-02,,Fuel Filter
+JP24FXH7L00066,1041-57,,Fuel Filter
 ```
 
 ↓
 
-Python Automation
+### Python Automation
 
-* Login
+* Automatic Login
 * VIN Search
 * FIG Search
 * Part Number Extraction
+* CSV Update
 
 ↓
 
-Output CSV
+### Output CSV
 
-```text
-VIN,FIG,Part Number
-VIN001,041-002,8-94144-613-0
-VIN001,041-040,8-98017-562-0
-...
+```csv
+VIN,FIG,PART_NO,PART_NAME
+JP24FXH7L00066,1130-06,78-97062-294,Air Cleaner Element
+JP24FXH7L00066,1013-03,78-97062-294,Engine Oil
+JP24FXH7L00066,1050-02,78-97329-911,Engine Oil Filter
+JP24FXH7L00066,1041-02,78-94144-613,Fuel Filter
+JP24FXH7L00066,1041-57,89-09571-414,Fuel Filter
 ```
 
 ---
@@ -85,7 +105,7 @@ VIN001,041-040,8-98017-562-0
 ## Technologies Used
 
 * Python
-* Selenium
+* Playwright
 * Pandas
 * CSV Processing
 * PyInstaller
@@ -95,31 +115,61 @@ VIN001,041-040,8-98017-562-0
 
 ## Results
 
-### Before
+| Metric                  | Before   | After      |
+| ----------------------- | -------- | ---------- |
+| Processing Time         | 21 min   | 5 min      |
+| Part Numbers Processed  | 40       | 40         |
+| Copy & Paste Operations | Required | Eliminated |
+| Execution Method        | Manual   | Automated  |
 
-* Manual VIN search
-* Manual FIG search
-* Manual copy & paste
-* 21 minutes required for 40 part numbers
+### Performance Improvement
 
-### After
+* Time saved per request: **16 minutes**
+* Processing time reduction: **76%**
+* Throughput improvement: **4.2×**
 
-* CSV-driven batch processing
-* Automated part number extraction
-* Automatic CSV generation
-* 5 minutes required for 40 part numbers
+---
 
-### Impact
+## Repository Structure
 
-* Reduced processing time from 21 minutes to 5 minutes
-* Saved 16 minutes per request
-* Reduced manual effort by 76%
-* Improved throughput by 4.2×
-* Eliminated repetitive copy-and-paste operations
-* Distributed as a Windows EXE for business users
+```text
+epc-parts-extraction-tool/
+│
+├── README.md
+├── requirements.txt
+├── .gitignore
+│
+├── src/
+│   └── epc_csv.py
+│
+├── docs/
+│   ├── workflow_comparison.html
+│   └── before_after_workflow.png
+│
+├── sample_data/
+│   ├── parts_list.csv
+│   └── parts_list_result_sample.csv
+│
+└── screenshots/
+    ├── input_csv.png
+    └── output_csv.png
+```
+
+---
+
+## Future Enhancements
+
+* Multi-VIN batch processing
+* Logging and error reporting
+* Configuration file support
+* Docker deployment
+* Scheduled execution
 
 ---
 
 ## Note
 
-The actual production system, URLs, credentials, VINs, and part numbers have been anonymized to protect company information.
+Production URLs, credentials, and customer information have been anonymized to protect company information.
+
+Part numbers shown in this repository are sample values used for demonstration purposes only.
+
