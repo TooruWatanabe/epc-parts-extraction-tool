@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+
+dist/
+build/
+
+*.exe
+*.spec
+
+parts_list_result.csv
+
+.env
+
+.vscode/
+.idea/

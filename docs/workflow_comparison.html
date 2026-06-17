@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EPC Parts Extraction Tool - Before After Workflow</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, "Helvetica Neue", sans-serif;
+      background: #eef2f7;
+      color: #1f2937;
+    }
+
+    .canvas {
+      width: 1200px;
+      min-height: 675px;
+      margin: 0 auto;
+      padding: 28px 34px;
+      background: #f7f9fc;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 34px;
+      letter-spacing: 0.2px;
+      color: #111827;
+    }
+
+    .header p {
+      margin: 8px 0 0;
+      font-size: 15px;
+      color: #4b5563;
+    }
+
+    .impact-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin: 18px 0 22px;
+    }
+
+    .impact-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 18px 20px;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e5e7eb;
+    }
+
+    .impact-card .value {
+      font-size: 34px;
+      font-weight: 800;
+      color: #0f766e;
+      line-height: 1.1;
+    }
+
+    .impact-card .label {
+      margin-top: 7px;
+      font-size: 14px;
+      color: #4b5563;
+      line-height: 1.35;
+    }
+
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 8px;
+    }
+
+    .panel {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e5e7eb;
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .panel-title h2 {
+      margin: 0;
+      font-size: 25px;
+    }
+
+    .badge {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .before h2 {
+      color: #b91c1c;
+    }
+
+    .before .badge {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .after h2 {
+      color: #047857;
+    }
+
+    .after .badge {
+      background: #d1fae5;
+      color: #047857;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: 1fr 34px 1fr 34px 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .process.after-process {
+      grid-template-columns: 1fr 34px 1fr 34px 1fr;
+    }
+
+    .step {
+      min-height: 92px;
+      border-radius: 16px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #f9fafb;
+      border: 2px solid #e5e7eb;
+      text-align: center;
+    }
+
+    .before .step {
+      border-color: #fca5a5;
+      background: #fff7f7;
+    }
+
+    .after .step {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+
+    .icon {
+      font-size: 28px;
+      margin-bottom: 7px;
+    }
+
+    .step strong {
+      display: block;
+      font-size: 15px;
+      color: #111827;
+      line-height: 1.25;
+    }
+
+    .step span {
+      display: block;
+      margin-top: 5px;
+      font-size: 12px;
+      color: #6b7280;
+      line-height: 1.3;
+    }
+
+    .arrow {
+      text-align: center;
+      font-size: 28px;
+      color: #64748b;
+      font-weight: bold;
+    }
+
+    .repeat-box,
+    .output-box {
+      border-radius: 16px;
+      padding: 16px 18px;
+      text-align: center;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .repeat-box {
+      background: #fff1f2;
+      color: #b91c1c;
+      border: 2px dashed #ef4444;
+    }
+
+    .output-box {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 2px solid #93c5fd;
+    }
+
+    .detail {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #4b5563;
+      font-weight: 500;
+    }
+
+    .business-result {
+      margin-top: 22px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 18px 24px;
+      border-left: 8px solid #1f4e79;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+      font-size: 16px;
+      line-height: 1.65;
+      color: #374151;
+    }
+
+    .business-result strong {
+      color: #1f4e79;
+    }
+
+    .tech-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tech {
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #bae6fd;
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .footer {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    @media (max-width: 900px) {
+      .canvas {
+        width: 100%;
+        min-height: auto;
+        padding: 22px 16px;
+      }
+
+      .impact-row,
+      .workflow-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process,
+      .process.after-process {
+        grid-template-columns: 1fr;
+      }
+
+      .arrow {
+        transform: rotate(90deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="canvas">
+
+    <section class="header">
+      <h1>EPC Parts Extraction Automation Tool</h1>
+      <p>Automated repetitive VIN / FIG searches and part number extraction from a web-based parts catalog</p>
+    </section>
+
+    <section class="impact-row">
+      <div class="impact-card">
+        <div class="value">21 → 5 min</div>
+        <div class="label">Processing time for 40 maintenance part numbers</div>
+      </div>
+
+      <div class="impact-card">
+        <div class="value">76%</div>
+        <div class="label">Reduction in manual processing time</div>
+      </div>
+
+      <div class="impact-card">
+        <div class="value">4.2×</div>
+        <div class="label">Faster than the manual lookup process</div>
+      </div>
+    </section>
+
+    <section class="workflow-grid">
+
+      <div class="panel before">
+        <div class="panel-title">
+          <h2>Before</h2>
+          <span class="badge">Manual Workflow</span>
+        </div>
+
+        <div class="process">
+          <div class="step">
+            <div class="icon">📄</div>
+            <strong>Excel List</strong>
+            <span>Open VIN / FIG list</span>
+          </div>
+
+          <div class="arrow">→</div>
+
+          <div class="step">
+            <div class="icon">🔎</div>
+            <strong>Manual Search</strong>
+            <span>Enter VIN and FIG one by one</span>
+          </div>
+
+          <div class="arrow">→</div>
+
+          <div class="step">
+            <div class="icon">📋</div>
+            <strong>Copy & Paste</strong>
+            <span>Paste part number into Excel</span>
+          </div>
+        </div>
+
+        <div class="repeat-box">
+          Repeat manually for 40 part numbers
+          <div class="detail">VIN input → FIG search → copy → paste → next row</div>
+        </div>
+      </div>
+
+      <div class="panel after">
+        <div class="panel-title">
+          <h2>After</h2>
+          <span class="badge">Python Automation</span>
+        </div>
+
+        <div class="process after-process">
+          <div class="step">
+            <div class="icon">🧾</div>
+            <strong>Input CSV</strong>
+            <span>VIN / FIG combinations</span>
+          </div>
+
+          <div class="arrow">→</div>
+
+          <div class="step">
+            <div class="icon">⚙️</div>
+            <strong>Python EXE</strong>
+            <span>Auto login, search, extraction</span>
+          </div>
+
+          <div class="arrow">→</div>
+
+          <div class="step">
+            <div class="icon">✅</div>
+            <strong>Output CSV</strong>
+            <span>VIN / FIG / Part Number</span>
+          </div>
+        </div>
+
+        <div class="output-box">
+          Batch processing completed automatically
+          <div class="detail">CSV input → automated lookup → completed CSV output</div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="business-result">
+      <strong>Business Result:</strong>
+      Reduced maintenance parts lookup time from <strong>21 minutes to 5 minutes</strong>
+      for <strong>40 part numbers</strong>, saving <strong>16 minutes per request</strong>
+      and eliminating repetitive manual copy-and-paste operations.
+    </section>
+
+    <section class="tech-row">
+      <span class="tech">Python</span>
+      <span class="tech">Selenium</span>
+      <span class="tech">Pandas</span>
+      <span class="tech">CSV Processing</span>
+      <span class="tech">PyInstaller</span>
+      <span class="tech">Windows EXE</span>
+    </section>
+
+    <div class="footer">
+      Production URLs, credentials, VINs, and part numbers are anonymized for portfolio use.
+    </div>
+
+  </main>
+</body>
+</html>
